@@ -1,0 +1,2859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceylon Betta Export | Pelmadulla &amp; Ratnapura</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #e6eeed;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #d9e1ec;
+      --cool-green: #1b6b63;
+      --cool-green-dark: #14534d;
+      --cool-green-soft: #d9ecea;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --stock-ok-bg: #dcfce7;
+      --stock-ok-fg: #166534;
+      --stock-out-bg: #fee2e2;
+      --stock-out-fg: #991b1b;
+      --vip-bg: #fef3c7;
+      --vip-fg: #92400e;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+
+      /* Customer Area & Loyalty Tier Palette */
+      --cust-area-bg: #eef2f6;
+      --cust-area-border: #cbd5e1;
+      --tier-card-bg: linear-gradient(135deg, #1e3a5f 0%, #475569 100%);
+      --tier-card-border: #334155;
+      --tier-badge-white: #ffffff;
+      --tier-badge-silver: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 55%, #94a3b8 100%);
+      --tier-badge-gold: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #eab308 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #334155;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--cool-green-soft);
+      color: #0e2c29;
+      border-color: var(--cool-green);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--cool-green);
+      color: #ffffff;
+      border-color: var(--cool-green);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--cool-green-dark);
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #ffffff;
+      border-color: var(--whatsapp);
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-dark);
+      color: #ffffff;
+    }
+
+    .btn.btn-active {
+      background: var(--cool-green);
+      color: #ffffff;
+      border-color: var(--cool-green-dark);
+    }
+
+    .member-pill {
+      background: var(--vip-bg);
+      color: var(--vip-fg);
+      border: 1px solid #f59e0b;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      background: #000000;
+      color: #ffffff;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-height: 280px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 18px 20px;
+      max-width: 660px;
+      background: rgba(0, 0, 0, 0.72);
+      border-radius: 10px;
+    }
+
+    .hero-brand-heading {
+      font-family: "Arial Black", Arial, sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      color: #f1f5f9;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge:hover {
+      background: var(--cool-green);
+      color: #ffffff;
+    }
+
+    .hero-mobile-box {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .hero-bg {
+        display: none;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 12px 18px;
+        gap: 10px;
+      }
+
+      .hero-overlay {
+        max-width: 100%;
+        padding: 14px;
+        background: #000000;
+      }
+
+      .hero-brand-heading {
+        font-size: 1.55rem;
+      }
+
+      .hero-mobile-box {
+        display: block;
+        width: 100%;
+        background: #000000;
+        padding: 6px 10px 8px;
+        text-align: center;
+      }
+
+      .hero-mobile-box img {
+        width: 100%;
+        max-width: 340px;
+        max-height: 210px;
+        object-fit: contain;
+        margin: 0 auto;
+        display: block;
+      }
+    }
+
+    .section-title {
+      margin: 22px 0 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .directory-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .dir-card:hover {
+      border-color: var(--cool-green);
+    }
+
+    .dir-card img {
+      width: 100%;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #f8fafc;
+    }
+
+    .dir-name {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 1180px) {
+      .catalog-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .img-box {
+      position: relative;
+      background: #f8fafc;
+      border: 1px solid #e5ecf4;
+      border-radius: 10px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .code-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .stock-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .stock-ok {
+      background: var(--stock-ok-bg);
+      color: var(--stock-ok-fg);
+    }
+
+    .stock-out {
+      background: var(--stock-out-bg);
+      color: var(--stock-out-fg);
+    }
+
+    .fish-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .fish-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .quality-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #eef2f7;
+      padding: 3px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    .qual-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      line-height: 1.25;
+    }
+
+    .qual-btn.active {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--cool-green);
+      color: #ffffff;
+    }
+
+    .qty-stepper {
+      display: grid;
+      grid-template-columns: 28px 1fr 28px;
+      align-items: center;
+      gap: 4px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      margin-top: 6px;
+    }
+
+    .qty-step-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      height: 24px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .qty-step-btn:hover {
+      background: var(--cool-green-soft);
+      border-color: var(--cool-green);
+      color: #0e2c29;
+    }
+
+    .qty-val {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .price-row {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--cool-green-dark);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+      justify-content: center;
+    }
+
+    .panel-box {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Dedicated Light Ash Base for Full Customer Account Area */
+    .customer-area-box {
+      background: var(--cust-area-bg);
+      border: 1px solid var(--cust-area-border);
+    }
+
+    .customer-area-box .field input,
+    .customer-area-box .field select {
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+
+    .customer-area-box .history-item {
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      background: var(--cool-green-soft);
+      color: var(--cool-green-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    /* Dark Blue + Ash Loyalty Tier Menu Cards with White Text & White / Silver / Gold Badges */
+    .wholesale-tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tier-card {
+      background: var(--tier-card-bg);
+      border: 1px solid var(--tier-card-border);
+      border-radius: 12px;
+      padding: 14px;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .discount-name-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #0f172a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    .badge-white {
+      background: var(--tier-badge-white);
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .badge-silver {
+      background: var(--tier-badge-silver);
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    .badge-gold {
+      background: var(--tier-badge-gold);
+      border: 1px solid #fde047;
+      color: #1e1b08;
+    }
+
+    .tier-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .tier-detail {
+      font-size: 0.82rem;
+      color: #f1f5f9;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field select,
+    .field input {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .estimate-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--cool-green-soft);
+      color: #0e2c29;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .customer-area-box .estimate-bar {
+      background: #dbe2ea;
+      border: 1px solid #b8c4d0;
+      color: #0f172a;
+    }
+
+    .history-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .history-item {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .portal-view {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .portal-view.active {
+      display: block;
+    }
+
+    .portal-shell {
+      background: var(--cust-area-bg);
+      border: 1px solid var(--cust-area-border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .portal-banner {
+      background: linear-gradient(135deg, #1e3a5f 0%, #475569 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .portal-auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .rank-preview-card {
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+    }
+
+    .rank-medal {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: var(--vip-bg);
+      color: var(--vip-fg);
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .progress-wrap {
+      background: #cbd5e1;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #1e3a5f;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      height: 100%;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      background: #f8fafc;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    footer {
+      margin-top: 28px;
+      background: #334155;
+      color: #ffffff;
+      border-top: 1px solid #1e293b;
+      padding: 20px 16px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    footer .footer-box {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="brand-title">Ceylon Betta Export</div>
+        <div class="brand-sub" id="locationText">Pelmadulla &amp; Ratnapura, Sri Lanka • WhatsApp: 074 033 8082</div>
+      </div>
+      <div class="controls">
+        <button class="member-pill" id="memberStatusPill" type="button">Guest • 0% Loyalty</button>
+        <button class="btn" id="openPortalBtn" type="button">My Portal</button>
+        <button class="btn" id="openAccountBtn" type="button">Register</button>
+        <button class="btn" id="langBtn" type="button">EN / සිංහල</button>
+        <button class="btn" id="currBtn" type="button">LKR / USD</button>
+        <button class="btn btn-primary" id="openCartBtn" type="button">
+          <span id="cartLabel">Cart</span> (<span id="cartCount">0</span>)
+        </button>
+        <a class="btn btn-wa" href="https://wa.me/94740338082?text=Hello%20Ceylon%20Betta%20Export%20(Pelmadulla%20%26%20Ratnapura)%2C%20I%20would%20like%20to%20order%20Bettas." target="_blank" rel="noopener">
+          WhatsApp • 074 033 8082
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="heroSection">
+    <img class="hero-bg" id="heroImg" src="spasis/hero-betta-strip.jpg" alt="Ceylon Betta Export Banner" onerror="this.src='spasis/dsb.jpg'" />
+    <div class="hero-inner">
+      <div class="hero-overlay">
+        <div class="hero-brand-heading">CEYLON BETTA EXPORT</div>
+        <h1 id="heroTitle">High-Grade Fighter Fish</h1>
+        <p id="heroDesc">
+          Export-grade conditioning and live packing in Sabaragamuwa. Shop directly as a guest or register with Gmail and Mobile/WhatsApp for one-time annualized fee, rank badges &amp; order-history loyalty discounts.
+        </p>
+        <div class="hero-badges">
+          <button class="badge" id="goPortalBadge" type="button">Customer Rank &amp; Progress Page</button>
+          <button class="badge" id="goAccountBadge" type="button">Register / Login</button>
+          <button class="badge" id="goWholesaleBadge" type="button">Wholesale / Bulk Orders</button>
+          <a class="badge" href="https://wa.me/94740338082?text=Hello%20Ceylon%20Betta%20Export%20(Pelmadulla%20%26%20Ratnapura)%2C%20I%20would%20like%20to%20order%20Bettas." target="_blank" rel="noopener">WhatsApp: 074 033 8082</a>
+        </div>
+      </div>
+      <div class="hero-mobile-box">
+        <img id="heroMobileImg" src="spasis/hero-betta-strip.jpg" alt="Ceylon Betta Export Fish" onerror="this.src='spasis/dsb.jpg'" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Customer Portal View -->
+  <section class="container portal-view" id="customerPortalView">
+    <div class="portal-shell">
+      <div class="portal-banner">
+        <div>
+          <div id="portalTagLabel" style="font-size:0.78rem; opacity:0.9; font-weight:700;">CUSTOMER MEMBER PORTAL</div>
+          <h2 id="portalWelcomeTitle" style="font-size:1.3rem; margin-top:2px;">Guest Visitor</h2>
+          <div id="portalContactMeta" style="font-size:0.84rem; opacity:0.95; margin-top:4px;"></div>
+
+          <div class="portal-auth-bar">
+            <button class="btn btn-sm" id="portalLoginBtn" type="button" style="background:#ffffff; color:#1e3a5f; border-color:#ffffff;">
+              Login
+            </button>
+            <button class="btn btn-sm" id="portalLogoutBtn" type="button" style="background:rgba(255,255,255,0.16); color:#ffffff; border-color:rgba(255,255,255,0.4);">
+              Log Out
+            </button>
+          </div>
+        </div>
+
+        <div class="rank-preview-card">
+          <div class="rank-medal" id="portalRankMedal">G</div>
+          <div>
+            <div id="portalBadgePreviewTitle" style="font-size:0.72rem; font-weight:700; color:var(--muted);">RANK BADGE PREVIEW</div>
+            <div id="portalRankName" style="font-size:1rem; font-weight:900; color:var(--ink);">Guest (No Rank)</div>
+            <div id="portalRankDiscount" style="font-size:0.78rem; font-weight:700; color:#1e3a5f;">0% Loyalty Discount</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box customer-area-box" style="margin-top:0;">
+        <div class="panel-head">
+          <div class="panel-title" id="portalProgressHeading">Rank Progress &amp; Next Tier</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="portalSimOrderBtn" type="button">+ Simulate Completed Order ($120)</button>
+            <button class="btn btn-primary btn-sm" id="backToShopBtn" type="button">← Back to Shop</button>
+          </div>
+        </div>
+        <div id="portalProgressLabel" style="font-size:0.86rem; font-weight:700; color:var(--ink);"></div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="portalProgressBar"></div>
+        </div>
+        <div id="portalProgressSub" style="font-size:0.78rem; color:var(--muted);"></div>
+
+        <div class="section-title" style="margin-top:18px; margin-bottom:8px;">
+          <span id="portalHistoryHeading">Order History</span>
+        </div>
+        <div class="history-list" id="portalHistoryList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Storefront View -->
+  <main class="container" id="mainStoreView">
+    <div class="section-title">
+      <span id="dirTitle">Betta Varieties Directory</span>
+      <div class="filter-group" id="filterBar">
+        <button class="btn btn-sm btn-active" data-group="all" type="button" id="fltAllBtn">All</button>
+        <button class="btn btn-sm" data-group="dragon" type="button" id="fltDragonBtn">Dragon Scale</button>
+        <button class="btn btn-sm" data-group="mamba" type="button" id="fltMambaBtn">Black Mamba</button>
+        <button class="btn btn-sm" data-group="wild" type="button" id="fltWildBtn">Wild &amp; Plakat</button>
+      </div>
+    </div>
+
+    <div class="directory-strip" id="directoryStrip">
+      <div class="dir-card" data-id="CB-01" data-group="dragon">
+        <img src="spasis/dsb.jpg" alt="Silver Dragon Scale" onerror="this.src='spasis/dsbp.jpg'" />
+        <div class="dir-name">Silver Dragon Scale</div>
+      </div>
+      <div class="dir-card" data-id="CB-02" data-group="mamba">
+        <img src="spasis/black-mamba.jpg" alt="Black Mamba" onerror="this.src='spasis/blac-mambp.jpg'" />
+        <div class="dir-name">Black Mamba</div>
+      </div>
+      <div class="dir-card" data-id="CB-03" data-group="wild">
+        <img src="spasis/wild-betta.png" alt="Wild Betta" onerror="this.src='spasis/wild-bettap.jpg'" />
+        <div class="dir-name">Wild Betta</div>
+      </div>
+      <div class="dir-card" data-id="CB-04" data-group="dragon">
+        <img src="spasis/red-white-dragon.jpg" alt="Red & White Fancy Dragon" onerror="this.src='spasis/red-white-dragonp.jpg'" />
+        <div class="dir-name">Red &amp; White Fancy Dragon</div>
+      </div>
+      <div class="dir-card" data-id="CB-05" data-group="wild">
+        <img src="spasis/royal-blue-halfmoon.jpg" alt="Royal Blue Halfmoon" onerror="this.src='spasis/dsb.jpg'" />
+        <div class="dir-name">Royal Blue Halfmoon</div>
+      </div>
+      <div class="dir-card" data-id="CB-06" data-group="wild">
+        <img src="spasis/purple-crowntail.jpg" alt="Purple Crowntail" onerror="this.src='spasis/dsb.jpg'" />
+        <div class="dir-name">Purple Crowntail</div>
+      </div>
+      <div class="dir-card" data-id="CB-07" data-group="wild">
+        <img src="spasis/orange-veiltail.jpg" alt="Orange Veiltail" onerror="this.src='spasis/orange-veiltailp.jpg'" />
+        <div class="dir-name">Orange Veiltail</div>
+      </div>
+      <div class="dir-card" data-id="CB-08" data-group="dragon">
+        <img src="spasis/fancy-koi.jpg" alt="Fancy Koi Marble" onerror="this.src='spasis/fancy-koip.jpg'" />
+        <div class="dir-name">Fancy Koi Marble</div>
+      </div>
+      <div class="dir-card" data-id="CB-09" data-group="wild">
+        <img src="spasis/double-tail.jpg" alt="Double Tail" onerror="this.src='spasis/dsb.jpg'" />
+        <div class="dir-name">Double Tail</div>
+      </div>
+      <div class="dir-card" data-id="CB-10" data-group="wild">
+        <img src="spasis/red-plakat.jpg" alt="Red Plakat" onerror="this.src='spasis/dsb.jpg'" />
+        <div class="dir-name">Red Plakat</div>
+      </div>
+      <div class="dir-card" data-id="CB-11" data-group="dragon">
+        <img src="spasis/copper-dumbo.jpg" alt="Copper Dumbo Halfmoon" onerror="this.src='spasis/dsb.jpg'" />
+        <div class="dir-name">Copper Dumbo Halfmoon</div>
+      </div>
+      <div class="dir-card" data-id="CB-12" data-group="wild">
+        <img src="spasis/blue-spade-tail.jpg" alt="Metallic Blue Spade Tail" onerror="this.src='spasis/dsb.jpg'" />
+        <div class="dir-name">Metallic Blue Spade Tail</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span id="catTitle">Item Catalog (Default: Normal Quality • Single Male) (12)</span>
+    </div>
+
+    <section class="catalog-grid" id="catalogGrid">
+      <article class="card" data-id="CB-01" data-group="dragon">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-01</span>
+            <img class="fish-img" src="spasis/dsb.jpg" alt="Silver Dragon Scale" onerror="this.src='spasis/dsbp.jpg'" />
+          </div>
+          <div class="fish-name">Silver Dragon Scale</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,500</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-02" data-group="mamba">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-02</span>
+            <img class="fish-img" src="spasis/black-mamba.jpg" alt="Black Mamba" onerror="this.src='spasis/blac-mambp.jpg'" />
+          </div>
+          <div class="fish-name">Black Mamba</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 4,200</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-03" data-group="wild">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-03</span>
+            <img class="fish-img" src="spasis/wild-betta.jpg" alt="Wild Betta" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Wild Betta</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,800</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-04" data-group="dragon">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-04</span>
+            <img class="fish-img" src="spasis/red-white-dragon.jpg" alt="Red & White Fancy Dragon" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Red &amp; White Fancy Dragon</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,600</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-05" data-group="wild">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-05</span>
+            <img class="fish-img" src="spasis/royal-blue-halfmoon.jpg" alt="Royal Blue Halfmoon" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Royal Blue Halfmoon</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,900</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-06" data-group="wild">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-06</span>
+            <img class="fish-img" src="spasis/purple-crowntail.jpg" alt="Purple Crowntail" onerror="this.src='spasis/purple-crowntailp.jpg'" />
+          </div>
+          <div class="fish-name">Purple Crowntail</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,400</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-07" data-group="wild">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-07</span>
+            <img class="fish-img" src="spasis/orange-veiltail.jpg" alt="Orange Veiltail" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Orange Veiltail</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 2,600</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-08" data-group="dragon">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-08</span>
+            <img class="fish-img" src="spasis/fancy-koi.jpg" alt="Fancy Koi Marble" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Fancy Koi Marble</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 4,000</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-09" data-group="wild">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-09</span>
+            <img class="fish-img" src="spasis/double-tail.jpg" alt="Double Tail" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Double Tail</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,700</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-10" data-group="wild">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-10</span>
+            <img class="fish-img" src="spasis/red-plakat.jpg" alt="Red Plakat" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Red Plakat</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,100</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-11" data-group="dragon">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-11</span>
+            <img class="fish-img" src="spasis/copper-dumbo.jpg" alt="Copper Dumbo Halfmoon" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Copper Dumbo Halfmoon</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 4,400</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-id="CB-12" data-group="wild">
+        <div>
+          <div class="img-box">
+            <span class="code-tag">CB-12</span>
+            <img class="fish-img" src="spasis/blue-spade-tail.jpg" alt="Metallic Blue Spade Tail" onerror="this.src='spasis/dsb.jpg'" />
+          </div>
+          <div class="fish-name">Metallic Blue Spade Tail</div>
+          <span class="stock-badge stock-ok">Available</span>
+
+          <div class="quality-switch">
+            <button class="qual-btn active" data-qual="normal" type="button">Normal Quality</button>
+            <button class="qual-btn" data-qual="export" type="button">Export Quality</button>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" data-mode="male" type="button">Single Male</button>
+            <button class="mode-btn" data-mode="pair" type="button">Couple</button>
+          </div>
+
+          <div class="qty-stepper">
+            <button class="qty-step-btn qty-dec" type="button">−</button>
+            <span class="qty-val">1</span>
+            <button class="qty-step-btn qty-inc" type="button">+</button>
+          </div>
+
+          <div class="fish-sub" style="margin-top:6px;">Normal Quality • Single Male × 1</div>
+        </div>
+
+        <div>
+          <div class="price-row" style="margin-bottom:8px;">LKR 3,300</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm add-btn" type="button">+ Add</button>
+            <a class="btn btn-wa btn-sm wa-btn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel-box customer-area-box" id="accountSection">
+      <div class="panel-head">
+        <div class="panel-title" id="accSectionTitle">Customer Account, Login &amp; Order History Loyalty</div>
+        <span class="tier-badge" id="accountFeeBadge">One-Time Fee (2026 @ 5% Inflation): $2.00 / LKR 600</span>
+      </div>
+      <p class="panel-sub" id="accSectionSub">
+        Shop directly as a guest or register once with Gmail and Mobile/WhatsApp, then Login / Log Out to access your Rank Badge, progress &amp; order-history discounts.
+      </p>
+
+      <div class="wholesale-tiers">
+        <div class="tier-card">
+          <div class="discount-name-badge badge-white" id="badge1Text">Bronze History Discount • $100 – $299</div>
+          <div class="tier-title" id="tier1Title">10% History Discount</div>
+          <div class="tier-detail" id="tier1Desc">Unlocked when cumulative order spend reaches $100.</div>
+        </div>
+        <div class="tier-card">
+          <div class="discount-name-badge badge-silver" id="badge2Text">Silver Breeder Discount • $300 – $699</div>
+          <div class="tier-title" id="tier2Title">18% Silver Discount</div>
+          <div class="tier-detail" id="tier2Desc">Unlocked when cumulative order spend reaches $300.</div>
+        </div>
+        <div class="tier-card">
+          <div class="discount-name-badge badge-gold" id="badge3Text">Gold Exporter Discount • $700+</div>
+          <div class="tier-title" id="tier3Title">25% Gold Discount</div>
+          <div class="tier-detail" id="tier3Desc">Top loyalty discount for long-term buyers.</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="accCountrySelect" id="lblAccCountry">Country (Currency &amp; FX)</label>
+          <select id="accCountrySelect">
+            <option value="LK">Sri Lanka (LKR • Rate 300)</option>
+            <option value="US">United States (USD • Rate 1.00)</option>
+            <option value="UK">United Kingdom (GBP • Rate 0.79)</option>
+            <option value="EU">Europe / Eurozone (EUR • Rate 0.92)</option>
+            <option value="AU">Australia (AUD • Rate 1.52)</option>
+            <option value="SG">Singapore (SGD • Rate 1.34)</option>
+            <option value="JP">Japan (JPY • Rate 150)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="accYearInput" id="lblAccYear">Registration Year</label>
+          <input id="accYearInput" type="number" min="2026" max="2035" value="2026" />
+        </div>
+
+        <div class="field">
+          <label for="accGmailInput" id="lblAccGmail">Gmail Address</label>
+          <input id="accGmailInput" type="email" placeholder="customer@gmail.com" />
+        </div>
+
+        <div class="field">
+          <label for="accPhoneInput" id="lblAccPhone">Mobile / WhatsApp Number</label>
+          <input id="accPhoneInput" type="tel" placeholder="+94 7X XXX XXXX" />
+        </div>
+
+        <div class="field" style="gap:6px;">
+          <button class="btn btn-primary" id="registerActivateBtn" type="button" style="justify-content:center;">
+            Register &amp; Pay One-Time Fee
+          </button>
+          <button class="btn" id="loginExistingBtn" type="button" style="justify-content:center;">
+            Login (Existing One-Time Member)
+          </button>
+        </div>
+      </div>
+
+      <div class="estimate-bar">
+        <span id="accountSummaryText">Status: Guest (Account not active) • One-Time Fee Now: LKR 600 • History Spend: $0.00 • Discount: 0%</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" id="openPortalFromAccBtn" type="button">Open Customer Portal</button>
+          <button class="btn btn-sm" id="simulateOrderBtn" type="button">+ Simulate Completed Order ($120)</button>
+          <button class="btn btn-sm" id="logoutAccountBtn" type="button">Log Out</button>
+        </div>
+      </div>
+
+      <div class="history-list" id="orderHistoryList"></div>
+    </section>
+
+    <section class="panel-box" id="wholesaleSection">
+      <div class="panel-head">
+        <div class="panel-title" id="wsTitle">Wholesale &amp; Export Bulk Orders</div>
+        <span class="tier-badge" id="wsBadge">Pelmadulla &amp; Ratnapura • Bulk Discount</span>
+      </div>
+      <p class="panel-sub" id="wsSub">
+        Special bulk pricing and quantity tiers for aquarium shops, breeders, and export buyers.
+      </p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="wsFishSelect" id="lblWsFish">Betta Item</label>
+          <select id="wsFishSelect">
+            <option value="CB-01">CB-01 • Silver Dragon Scale</option>
+            <option value="CB-02">CB-02 • Black Mamba</option>
+            <option value="CB-03">CB-03 • Wild Betta</option>
+            <option value="CB-04">CB-04 • Red &amp; White Fancy Dragon</option>
+            <option value="CB-05">CB-05 • Royal Blue Halfmoon</option>
+            <option value="CB-06">CB-06 • Vibrant Purple Crowntail</option>
+            <option value="CB-07">CB-07 • Bright Orange Veiltail</option>
+            <option value="CB-08">CB-08 • Fancy Koi Marble</option>
+            <option value="CB-09">CB-09 • Green &amp; Yellow Double Tail</option>
+            <option value="CB-10">CB-10 • Short-Fin Red Plakat</option>
+            <option value="CB-11">CB-11 • Copper Dumbo Halfmoon</option>
+            <option value="CB-12">CB-12 • Metallic Blue Spade Tail</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="wsQualSelect" id="lblWsQual">Quality</label>
+          <select id="wsQualSelect">
+            <option value="normal">Normal Quality</option>
+            <option value="export">Export Quality</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="wsTypeSelect" id="lblWsType">Type (Male / Couple)</label>
+          <select id="wsTypeSelect">
+            <option value="male">Single Male</option>
+            <option value="pair">Couple</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="wsQtyInput" id="lblWsQty">Quantity (Minimum 10)</label>
+          <input id="wsQtyInput" type="number" min="10" max="500" value="10" />
+        </div>
+
+        <div class="field">
+          <button class="btn btn-primary" id="wsAddToCartBtn" type="button" style="justify-content:center;">+ Add Bulk to Bag</button>
+        </div>
+      </div>
+
+      <div class="estimate-bar">
+        <span id="wsEstimateText">Wholesale Price: LKR 0</span>
+        <a class="btn btn-wa btn-sm" id="wsDirectWaBtn" href="https://wa.me/94740338082" target="_blank" rel="noopener">WhatsApp Bulk Inquiry</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <p id="footerLine1">
+        <strong>Ceylon Betta Export</strong> — Pelmadulla &amp; Ratnapura, Sri Lanka. Pure lines conditioned for domestic and international keepers.
+      </p>
+      <p id="footerLine2">
+        WhatsApp Orders: <strong>074 033 8082</strong>
+      </p>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="qvModal">
+    <div class="modal">
+      <img id="qvImg" src="spasis/dsb.jpg" alt="Betta Preview" onerror="this.src='spasis/dsb.jpg'" />
+      <h2 id="qvTitle" style="font-size:1.15rem; margin-bottom:4px;"></h2>
+      <span class="stock-badge stock-ok" id="qvStockBadge" style="margin-bottom:8px;">Available</span>
+      <p id="qvDesc" style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;"></p>
+
+      <div class="quality-switch" style="margin-bottom:8px; max-width:320px;">
+        <button class="qual-btn active" id="qvNormalBtn" type="button">Normal Quality</button>
+        <button class="qual-btn" id="qvExportBtn" type="button">Export Quality</button>
+      </div>
+
+      <div class="mode-switch" style="margin-bottom:8px; max-width:320px;">
+        <button class="mode-btn active" id="qvMaleBtn" type="button">Single Male</button>
+        <button class="mode-btn" id="qvPairBtn" type="button">Couple</button>
+      </div>
+
+      <div class="qty-stepper" style="margin-bottom:12px; max-width:160px;">
+        <button class="qty-step-btn" id="qvQtyDec" type="button">−</button>
+        <span class="qty-val" id="qvQtyVal">1</span>
+        <button class="qty-step-btn" id="qvQtyInc" type="button">+</button>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-primary" id="qvAddBtn" type="button"></button>
+        <a class="btn btn-wa" id="qvWaBtn" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <button class="btn" id="qvCloseBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 id="drawerTitle" style="font-size:1.1rem;">Order Bag</h2>
+          <button class="btn btn-sm" id="closeCartBtn" type="button">✕</button>
+        </div>
+        <div id="cartItems"></div>
+      </div>
+      <div>
+        <div id="cartDiscountNote" style="font-size:0.78rem; color:var(--cool-green-dark); font-weight:700; margin-bottom:6px;"></div>
+        <div style="font-weight:800; font-size:1rem; margin-bottom:10px; display:flex; justify-content:space-between;">
+          <span id="cartTotalLabel">Total:</span>
+          <span id="cartTotal">LKR 0</span>
+        </div>
+        <button class="btn btn-primary" id="recordOrderBtn" style="width:100%; justify-content:center; margin-bottom:8px;" type="button">
+          Save to Order History (Trial)
+        </button>
+        <a class="btn btn-wa" id="cartWaCheckout" style="width:100%; justify-content:center; margin-bottom:8px;" href="https://wa.me/94740338082" target="_blank" rel="noopener">
+          Send Order via WhatsApp (074 033 8082)
+        </a>
+        <button class="btn" id="clearCartBtn" style="width:100%; justify-content:center;" type="button">Clear Bag</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var EXPORT_MULT = 1.35;
+    var USD_RATE = 300;
+    var BASE_FEE_USD = 2.00;
+    var BASE_YEAR = 2026;
+    var ANNUAL_INFLATION = 0.05;
+
+    var COUNTRY_FX = {
+      LK: { name: "Sri Lanka", curr: "LKR", rateFromUsd: 300 },
+      US: { name: "United States", curr: "USD", rateFromUsd: 1 },
+      UK: { name: "United Kingdom", curr: "GBP", rateFromUsd: 0.79 },
+      EU: { name: "Europe", curr: "EUR", rateFromUsd: 0.92 },
+      AU: { name: "Australia", curr: "AUD", rateFromUsd: 1.52 },
+      SG: { name: "Singapore", curr: "SGD", rateFromUsd: 1.34 },
+      JP: { name: "Japan", curr: "JPY", rateFromUsd: 150 }
+    };
+
+    var FISH_DATA = {
+      "CB-01": { inStock: true, male: 3500, pair: 6200, maleImg: "spasis/dsb.jpg", pairImg: "spasis/dsbp.jpg", si: "සිල්වර් ඩ්‍රැගන් ස්කේල්", en: "Silver Dragon Scale", descSi: "පැල්මඩුල්ලේ පිරිසිදු ජලයේ හොඳින් වැඩුණු දීප්තිමත් ඩ්‍රැගන් ස්කේල් වරල් රටාව.", descEn: "Metallic armor scales with high-contrast finnage conditioned in Pelmadulla." },
+      "CB-02": { inStock: true, male: 4200, pair: 7400, maleImg: "spasis/black-mamba.jpg", pairImg: "spasis/blac-mambp.jpg", si: "බ්ලැක් මම්බා", en: "Black Mamba", descSi: "තද කළු සිරුර සහ සුදු/රිදී කොරපොතු රටාව සහිත බ්ලැක් මම්බා විශේෂය.", descEn: "Deep obsidian body with crisp pale scale highlights." },
+      "CB-03": { inStock: true, male: 3800, pair: 6800, maleImg: "spasis/wild-betta.png", pairImg: "spasis/wild-bettap.jpg", si: "වයිල්ඩ් බෙටා", en: "Wild Betta (Imbellis / Mahachai)", descSi: "නිල්-කොළ දීප්තිය සහ රතු වරල් අග්‍රයන් සහිත වයිල්ඩ් බෙටා.", descEn: "Iridescent blue-green body with crimson fin margins." },
+      "CB-04": { inStock: true, male: 3600, pair: 6400, maleImg: "spasis/red-white-dragon.jpg", pairImg: "spasis/red-white-dragonp.jpg", si: "රතු-සුදු ෆැන්සි ඩ්‍රැගන්", en: "Red & White Fancy Dragon", descSi: "සුදු පැහැති ශරීරය සහ තද රතු වරල් සංයෝජනයෙන් යුත් ෆැන්සි ඩ්‍රැගන්.", descEn: "Ivory-white body paired with rich crimson fins." },
+      "CB-05": { inStock: true, male: 3900, pair: 6900, maleImg: "spasis/royal-blue-halfmoon.jpg", pairImg: "spasis/royal-blue-halfmoonp.jpg", si: "රෝයල් බ්ලූ හාෆ්මූන්", en: "Royal Blue Halfmoon", descSi: "සම්පූර්ණ වරල් පැතිරුම සහිත රෝයල් බ්ලූ හාෆ්මූන්.", descEn: "Full caudal spread in deep sapphire blue." },
+      "CB-06": { inStock: true, male: 3400, pair: 6000, maleImg: "spasis/purple-crowntail.jpg", pairImg: "spasis/purple-crowntailp.jpg", si: "පර්පල් ක්‍රවුන්ටේල්", en: "Vibrant Purple Crowntail", descSi: "දම් සහ රෝස පැහැති සියුම් වරල් අග්‍රයන් සහිත ක්‍රවුන්ටේල්.", descEn: "Spiky ray extensions in rich violet tones." },
+      "CB-07": { inStock: true, male: 2600, pair: 4700, maleImg: "spasis/orange-veiltail.jpg", pairImg: "spasis/orange-veiltailp.jpg", si: "ඔරේන්ජ් වේල්ටේල්", en: "Bright Orange Veiltail", descSi: "දීප්තිමත් තැඹිලි පැහැති දිගු වරල් සහිත මාළු වර්ගය.", descEn: "Flowing amber-orange fins with active tank presence." },
+      "CB-08": { inStock: true, male: 4000, pair: 7200, maleImg: "spasis/fancy-koi.jpg", pairImg: "spasis/fancy-koip.jpg", si: "ෆැන්සි කොයි මාබල්", en: "Fancy Koi Marble", descSi: "තැඹිලි, සුදු සහ කළු පැල්ලම් සහිත කොයි මාබල්.", descEn: "Tri-color koi marbling with orange, white, and black patches." },
+      "CB-09": { inStock: true, male: 3700, pair: 6600, maleImg: "spasis/double-tail.jpg", pairImg: "spasis/double-tailp.jpg", si: "කොළ-කහ ඩබල් ටේල්", en: "Green & Yellow Double Tail", descSi: "දෙකට බෙදුණු වලිග වරල සහිත ඩබල් ටේල්.", descEn: "Dual split tail lobes with emerald and yellow highlights." },
+      "CB-10": { inStock: true, male: 3100, pair: 5600, maleImg: "spasis/red-plakat.jpg", pairImg: "spasis/red-plakatp.jpg", si: "රෙඩ් ප්ලකට්", en: "Short-Fin Red Plakat", descSi: "ශක්තිමත් සිරුරක් සහ තද රතු පැහැයෙන් යුත් ප්ලකට්.", descEn: "Compact plakat body in rich crimson red." },
+      "CB-11": { inStock: true, male: 4400, pair: 7800, maleImg: "spasis/copper-dumbo.jpg", pairImg: "spasis/copper-dumbop.jpg", si: "කොපර් ඩම්බෝ හාෆ්මූන්", en: "Copper Dumbo Halfmoon", descSi: "විශාල පියාපත් වරල් සහිත ඩම්බෝ හාෆ්මූන්.", descEn: "Large pectoral fins with metallic copper sheen." },
+      "CB-12": { inStock: true, male: 3300, pair: 5900, maleImg: "spasis/blue-spade-tail.jpg", pairImg: "spasis/blue-spade-tailp.jpg", si: "මෙටලික් බ්ලූ ස්පේඩ් ටේල්", en: "Metallic Blue Spade Tail", descSi: "දීප්තිමත් නිල් කොරපොතු සහිත ස්පේඩ් ටේල්.", descEn: "Pointed spade caudal fin with glossy metallic blue scales." }
+    };
+
+    var lang = "en";
+    var curr = "LKR";
+    var activeFilter = "all";
+    var activeQvId = null;
+    var portalOpen = false;
+    var modes = {};
+    var qualities = {};
+    var cardQtys = {};
+    var cart = [];
+
+    var memberState = {
+      registeredOneTime: false,
+      active: false,
+      email: "",
+      phone: "",
+      country: "LK",
+      regYear: 2026,
+      paidFeeLocal: "",
+      totalSpendUsd: 0,
+      orders: []
+    };
+
+    function getCardQty(id) {
+      var q = parseInt(cardQtys[id], 10);
+      return isNaN(q) || q < 1 ? 1 : q;
+    }
+
+    function setCardQty(id, q) {
+      var n = parseInt(q, 10);
+      if (isNaN(n) || n < 1) n = 1;
+      cardQtys[id] = n;
+    }
+
+    function loadMemberState() {
+      try {
+        var raw = localStorage.getItem("cbe_member_trial_v1");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            memberState = Object.assign(memberState, parsed);
+            if (memberState.active && !memberState.registeredOneTime) {
+              memberState.registeredOneTime = true;
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveMemberState() {
+      try {
+        localStorage.setItem("cbe_member_trial_v1", JSON.stringify(memberState));
+      } catch (e) {}
+    }
+
+    function computeOneTimeFee(countryCode, yearVal) {
+      var fx = COUNTRY_FX[countryCode] || COUNTRY_FX.LK;
+      var yr = parseInt(yearVal, 10);
+      if (isNaN(yr) || yr < BASE_YEAR) yr = BASE_YEAR;
+      var yearsElapsed = yr - BASE_YEAR;
+      var inflatedUsd = BASE_FEE_USD * Math.pow(1 + ANNUAL_INFLATION, yearsElapsed);
+      var localAmt = inflatedUsd * fx.rateFromUsd;
+      var formatted = fx.curr === "LKR" || fx.curr === "JPY"
+        ? fx.curr + " " + Math.round(localAmt).toLocaleString("en-US")
+        : fx.curr + " " + localAmt.toFixed(2);
+      return {
+        usd: inflatedUsd,
+        localAmt: localAmt,
+        curr: fx.curr,
+        formatted: formatted
+      };
+    }
+
+    function getRankInfo(spendUsd) {
+      var s = Number(spendUsd) || 0;
+      if (s >= 700) {
+        return { code: "G", name: lang === "si" ? "Gold Exporter ශ්‍රේණිය" : "Gold Exporter Rank", disc: 0.25, nextGoal: null, prevGoal: 700, pct: 100 };
+      }
+      if (s >= 300) {
+        return { code: "SV", name: lang === "si" ? "Silver Breeder ශ්‍රේණිය" : "Silver Breeder Rank", disc: 0.18, nextGoal: 700, prevGoal: 300, pct: Math.min(100, Math.round(((s - 300) / (700 - 300)) * 100)) };
+      }
+      if (s >= 100) {
+        return { code: "BR", name: lang === "si" ? "Bronze Keeper ශ්‍රේණිය" : "Bronze Keeper Rank", disc: 0.10, nextGoal: 300, prevGoal: 100, pct: Math.min(100, Math.round(((s - 100) / (300 - 100)) * 100)) };
+      }
+      return { code: "ST", name: lang === "si" ? "Starter Member ශ්‍රේණිය" : "Starter Member Rank", disc: 0, nextGoal: 100, prevGoal: 0, pct: Math.min(100, Math.round((s / 100) * 100)) };
+    }
+
+    function getLoyaltyDiscountRate() {
+      if (!memberState.active) return 0;
+      return getRankInfo(memberState.totalSpendUsd).disc;
+    }
+
+    function fmt(lkr) {
+      if (curr === "LKR") return "LKR " + Math.round(lkr).toLocaleString("en-US");
+      return "$" + (lkr / USD_RATE).toFixed(2);
+    }
+
+    function stockText(inStock) {
+      if (inStock) return lang === "si" ? "තොග ඇත" : "Available";
+      return lang === "si" ? "තොග අවසන්" : "Out of Stock";
+    }
+
+    function qualityLabel(qual) {
+      if (qual === "export") {
+        return lang === "si" ? "එක්ස්පෝර්ට් කොලිටි" : "Export Quality";
+      }
+      return lang === "si" ? "සාමාන්‍ය" : "Normal Quality";
+    }
+
+    function modeLabel(mode) {
+      if (mode === "pair") {
+        return lang === "si" ? "ජෝඩුව" : "Couple";
+      }
+      return lang === "si" ? "තනි පිරිමි" : "Single Male";
+    }
+
+    function getUnitLkr(id, mode, qual) {
+      var info = FISH_DATA[id];
+      if (!info) return 0;
+      var base = mode === "pair" ? info.pair : info.male;
+      var price = qual === "export" ? Math.round(base * EXPORT_MULT) : base;
+      var disc = getLoyaltyDiscountRate();
+      return Math.round(price * (1 - disc));
+    }
+
+    function setQualityForItem(id, qual) {
+      qualities[id] = qual;
+      curr = qual === "export" ? "USD" : "LKR";
+    }
+
+    function getWholesaleDiscount(qty) {
+      if (qty >= 50) return 0.30;
+      if (qty >= 25) return 0.22;
+      if (qty >= 10) return 0.15;
+      return 0;
+    }
+
+    function calcWholesaleUnitLkr(id, mode, qual, qty) {
+      var base = getUnitLkr(id, mode, qual);
+      var disc = getWholesaleDiscount(qty);
+      return Math.round(base * (1 - disc));
+    }
+
+    function setPortalMode(showPortal) {
+      portalOpen = !!showPortal;
+      document.getElementById("customerPortalView").className = "container portal-view" + (portalOpen ? " active" : "");
+      document.getElementById("mainStoreView").style.display = portalOpen ? "none" : "";
+      document.getElementById("heroSection").style.display = portalOpen ? "none" : "";
+      updateAccountUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHistoryInto(targetEl) {
+      if (!memberState.orders || memberState.orders.length === 0) {
+        targetEl.innerHTML = '<div style="font-size:0.8rem; color:var(--muted);">' +
+          (lang === "si" ? "තවමත් ඇණවුම් ඉතිහාසයක් සටහන් වී නැත." : "No recorded orders in history yet.") +
+          "</div>";
+        return;
+      }
+      var hHtml = "";
+      for (var i = 0; i < memberState.orders.length; i++) {
+        var o = memberState.orders[i];
+        var metaTxt = (o.email ? o.email : "") + (o.phone ? " • " + o.phone : "");
+        hHtml += '<div class="history-item">' +
+          "<div><strong>" + o.date + "</strong> — " + o.summary +
+          (metaTxt ? '<br/><span style="color:var(--muted); font-size:0.75rem;">' + metaTxt + "</span>" : "") + "</div>" +
+          "<div><strong>$" + Number(o.usdTotal).toFixed(2) + "</strong></div>" +
+          "</div>";
+      }
+      targetEl.innerHTML = hHtml;
+    }
+
+    function loginMemberAccount() {
+      var inputEl = document.getElementById("accGmailInput");
+      var typedEmail = (inputEl ? inputEl.value : "").trim().toLowerCase();
+      var savedEmail = (memberState.email || "").trim().toLowerCase();
+
+      if (!memberState.registeredOneTime || !savedEmail) {
+        if (!typedEmail || typedEmail.indexOf("@") === -1) return;
+        var phoneVal = (document.getElementById("accPhoneInput").value || "").trim();
+        var cCode = document.getElementById("accCountrySelect").value;
+        var yrVal = parseInt(document.getElementById("accYearInput").value, 10) || BASE_YEAR;
+        var feeInfo = computeOneTimeFee(cCode, yrVal);
+        memberState.registeredOneTime = true;
+        memberState.email = typedEmail;
+        memberState.phone = phoneVal;
+        memberState.country = cCode;
+        memberState.regYear = yrVal;
+        memberState.paidFeeLocal = feeInfo.formatted;
+      } else if (typedEmail && typedEmail !== savedEmail && inputEl) {
+        inputEl.value = memberState.email;
+      }
+
+      memberState.active = true;
+      saveMemberState();
+      updateAccountUI();
+      updateCards();
+      updateWholesaleUI();
+      renderCart();
+    }
+
+    function logoutMemberAccount() {
+      memberState.active = false;
+      saveMemberState();
+      updateAccountUI();
+      updateCards();
+      updateWholesaleUI();
+      renderCart();
+    }
+
+    function applyStaticLanguageTexts() {
+      var isSi = lang === "si";
+      document.documentElement.lang = isSi ? "si" : "en";
+
+      document.getElementById("locationText").textContent = isSi
+        ? "පැල්මඩුල්ල සහ රත්නපුර, ශ්‍රී ලංකාව • WhatsApp: 074 033 8082"
+        : "Pelmadulla & Ratnapura, Sri Lanka • WhatsApp: 074 033 8082";
+
+      document.getElementById("openPortalBtn").textContent = isSi ? "මගේ පෝර්ටලය" : "My Portal";
+      document.getElementById("openAccountBtn").textContent = "Register";
+      document.getElementById("cartLabel").textContent = "Cart";
+
+      document.getElementById("heroTitle").textContent = isSi ? "උසස් තත්ත්වයේ ෆයිටර් මාළු" : "High-Grade Fighter Fish";
+      document.getElementById("heroDesc").textContent = isSi
+        ? "සබරගමුවේ පිරිසිදු ජලයේ හොඳින් රැකබලා ගත් සාමාන්‍ය තත්ත්වය සහ එක්ස්පෝර්ට් කොලිටි / තනි පිරිමි සහ ජෝඩු අයිතම. සාමාන්‍ය ගැනුම්කරුවෙකු ලෙස කෙලින්ම ඇණවුම් කරන්න හෝ Gmail සහ Mobile/WhatsApp අංකයෙන් account එකක් සාදා Order History වට්ටම් සහ Rank Badges ලබා ගන්න."
+        : "Export-grade conditioning and live packing in Sabaragamuwa. Shop directly as a guest or register with Gmail and Mobile/WhatsApp for one-time annualized fee, rank badges & order-history loyalty discounts.";
+
+      document.getElementById("goPortalBadge").textContent = isSi ? "පාරිභෝගික Rank සහ ප්‍රගති පිටුව" : "Customer Rank & Progress Page";
+      document.getElementById("goAccountBadge").textContent = "Register / Login";
+      document.getElementById("goWholesaleBadge").textContent = isSi ? "තොග ඇණවුම් (Wholesale / Bulk)" : "Wholesale / Bulk Orders";
+
+      document.getElementById("portalTagLabel").textContent = isSi ? "පාරිභෝගික සාමාජික පෝර්ටලය" : "CUSTOMER MEMBER PORTAL";
+      document.getElementById("portalLoginBtn").textContent = "Login";
+      document.getElementById("portalLogoutBtn").textContent = "Log Out";
+      document.getElementById("portalBadgePreviewTitle").textContent = isSi ? "ශ්‍රේණි ලාංඡනය (RANK BADGE)" : "RANK BADGE PREVIEW";
+      document.getElementById("portalProgressHeading").textContent = isSi ? "ප්‍රගතිය (Rank Progress & Next Tier)" : "Rank Progress & Next Tier";
+      document.getElementById("portalSimOrderBtn").textContent = isSi ? "+ ආදර්ශ ඇණවුමක් එක් කරන්න ($120)" : "+ Simulate Completed Order ($120)";
+      document.getElementById("backToShopBtn").textContent = isSi ? "← වෙළඳසැලට යන්න" : "← Back to Shop";
+      document.getElementById("portalHistoryHeading").textContent = isSi ? "ඇණවුම් ඉතිහාසය (Order History)" : "Order History";
+
+      document.getElementById("dirTitle").textContent = isSi ? "Betta වර්ග නාමාවලිය" : "Betta Varieties Directory";
+      document.getElementById("fltAllBtn").textContent = isSi ? "සියල්ල" : "All";
+
+      document.getElementById("accSectionTitle").textContent = isSi
+        ? "පාරිභෝගික ගිණුම, Login සහ Order History වට්ටම්"
+        : "Customer Account, Login & Order History Loyalty";
+      document.getElementById("accSectionSub").textContent = isSi
+        ? "සාමාන්‍ය ගැනුම්කරුවෙකු ලෙස ගිණුමක් නැතුවම මිලදී ගත හැක. නැතහොත් Gmail සහ ජංගම/WhatsApp අංකයෙන් One-Time ලියාපදිංචි වී, පසුව Login / Log Out කරමින් Rank Badge, ප්‍රගතිය සහ Order History වට්ටම් ලබා ගන්න."
+        : "Shop directly as a guest or register once with Gmail and Mobile/WhatsApp, then Login / Log Out to access your Rank Badge, progress & order-history discounts.";
+
+      document.getElementById("badge1Text").textContent = isSi ? "White Badge • ඉතිහාස වට්ටම ($100 – $299)" : "White Badge • History Discount ($100 – $299)";
+      document.getElementById("badge2Text").textContent = isSi ? "Silver Badge • Breeder වට්ටම ($300 – $699)" : "Silver Badge • Breeder Discount ($300 – $699)";
+      document.getElementById("badge3Text").textContent = isSi ? "Gold Badge • Exporter වට්ටම ($700+)" : "Gold Badge • Exporter Discount ($700+)";
+
+      document.getElementById("tier1Title").textContent = isSi ? "10% ඉතිහාස වට්ටම" : "10% History Discount";
+      document.getElementById("tier1Desc").textContent = isSi ? "එකතු වූ ඇණවුම් වටිනාකම $100 ඉක්මවූ විට." : "Unlocked when cumulative order spend reaches $100.";
+      document.getElementById("tier2Title").textContent = isSi ? "18% Silver වට්ටම" : "18% Silver Discount";
+      document.getElementById("tier2Desc").textContent = isSi ? "එකතු වූ ඇණවුම් වටිනාකම $300 ඉක්මවූ විට." : "Unlocked when cumulative order spend reaches $300.";
+      document.getElementById("tier3Title").textContent = isSi ? "25% Gold වට්ටම" : "25% Gold Discount";
+      document.getElementById("tier3Desc").textContent = isSi ? "දිගුකාලීන ගැනුම්කරුවන් සඳහා ඉහළම වට්ටම." : "Top loyalty discount for long-term buyers.";
+
+      document.getElementById("lblAccCountry").textContent = isSi ? "රට / Country (මුදල් ඒකකය)" : "Country (Currency & FX)";
+      document.getElementById("lblAccYear").textContent = isSi ? "ලියාපදිංචි වර්ෂය" : "Registration Year";
+      document.getElementById("lblAccGmail").textContent = isSi ? "Gmail ලිපිනය" : "Gmail Address";
+      document.getElementById("lblAccPhone").textContent = isSi ? "ජංගම / WhatsApp අංකය" : "Mobile / WhatsApp Number";
+      document.getElementById("registerActivateBtn").textContent = isSi ? "Register & ගාස්තුව ගෙවන්න (One-Time)" : "Register & Pay One-Time Fee";
+      document.getElementById("loginExistingBtn").textContent = isSi ? "Login (ලියාපදිංචි සාමාජිකයින්)" : "Login (Existing One-Time Member)";
+      document.getElementById("openPortalFromAccBtn").textContent = isSi ? "පෝර්ටලය විවෘත කරන්න" : "Open Customer Portal";
+      document.getElementById("simulateOrderBtn").textContent = isSi ? "+ ආදර්ශ ඇණවුමක් ($120)" : "+ Simulate Completed Order ($120)";
+      document.getElementById("logoutAccountBtn").textContent = "Log Out";
+
+      document.getElementById("wsTitle").textContent = isSi ? "තොග ඇණවුම් පහසුකම (Wholesale & Export Bulk)" : "Wholesale & Export Bulk Orders";
+      document.getElementById("wsBadge").textContent = isSi ? "පැල්මඩුල්ල සහ රත්නපුර • තොග වට්ටම්" : "Pelmadulla & Ratnapura • Bulk Discount";
+      document.getElementById("wsSub").textContent = isSi
+        ? "Aquarium shops, breeders සහ export ගැනුම්කරුවන් සඳහා විශේෂ තොග මිල සහ ප්‍රමාණ අනුව වට්ටම්."
+        : "Special bulk pricing and quantity tiers for aquarium shops, breeders, and export buyers.";
+      document.getElementById("lblWsFish").textContent = isSi ? "Betta අයිතමය" : "Betta Item";
+      document.getElementById("lblWsQual").textContent = isSi ? "තත්ත්වය (Quality)" : "Quality";
+      document.getElementById("lblWsType").textContent = isSi ? "වර්ගය (Male / Couple)" : "Type (Male / Couple)";
+      document.getElementById("lblWsQty").textContent = isSi ? "ප්‍රමාණය (අවම 10)" : "Quantity (Minimum 10)";
+      document.getElementById("wsAddToCartBtn").textContent = isSi ? "+ Bag එකට එකතු කරන්න" : "+ Add Bulk to Bag";
+      document.getElementById("wsDirectWaBtn").textContent = isSi ? "WhatsApp තොග ඇණවුම" : "WhatsApp Bulk Inquiry";
+
+      var wsQualSel = document.getElementById("wsQualSelect");
+      if (wsQualSel && wsQualSel.options.length >= 2) {
+        wsQualSel.options[0].textContent = isSi ? "සාමාන්‍ය" : "Normal Quality";
+        wsQualSel.options[1].textContent = isSi ? "එක්ස්පෝර්ට් කොලිටි" : "Export Quality";
+      }
+      var wsTypeSel = document.getElementById("wsTypeSelect");
+      if (wsTypeSel && wsTypeSel.options.length >= 2) {
+        wsTypeSel.options[0].textContent = isSi ? "තනි පිරිමි" : "Single Male";
+        wsTypeSel.options[1].textContent = isSi ? "ජෝඩුව" : "Couple";
+      }
+
+      document.getElementById("footerLine1").innerHTML = isSi
+        ? "<strong>Ceylon Betta Export</strong> — පැල්මඩුල්ල සහ රත්නපුර, ශ්‍රී ලංකාව. දේශීය සහ විදේශීය ගැනුම්කරුවන් සඳහා උසස් තත්ත්වයේ Betta මාළු."
+        : "<strong>Ceylon Betta Export</strong> — Pelmadulla &amp; Ratnapura, Sri Lanka. Pure lines conditioned for domestic and international keepers.";
+      document.getElementById("footerLine2").innerHTML = isSi
+        ? "WhatsApp ඇණවුම්: <strong>074 033 8082</strong>"
+        : "WhatsApp Orders: <strong>074 033 8082</strong>";
+
+      document.getElementById("qvWaBtn").textContent = isSi ? "WhatsApp ඇණවුම" : "Order on WhatsApp";
+      document.getElementById("qvCloseBtn").textContent = isSi ? "වසන්න" : "Close";
+
+      document.getElementById("drawerTitle").textContent = isSi ? "ඇණවුම් බෑගය (Order Bag)" : "Order Bag";
+      document.getElementById("cartTotalLabel").textContent = isSi ? "මුළු මුදල:" : "Total:";
+      document.getElementById("recordOrderBtn").textContent = isSi ? "Order History එකට සුරකින්න (Trial)" : "Save to Order History (Trial)";
+      document.getElementById("cartWaCheckout").textContent = isSi ? "WhatsApp හරහා ඇණවුම යවන්න (074 033 8082)" : "Send Order via WhatsApp (074 033 8082)";
+      document.getElementById("clearCartBtn").textContent = isSi ? "බෑගය හිස් කරන්න" : "Clear Bag";
+    }
+
+    function updateAccountUI() {
+      var isSi = lang === "si";
+      var cCode = document.getElementById("accCountrySelect").value || memberState.country || "LK";
+      var yrVal = document.getElementById("accYearInput").value || memberState.regYear || BASE_YEAR;
+      var feeInfo = computeOneTimeFee(cCode, yrVal);
+
+      document.getElementById("accountFeeBadge").textContent =
+        (isSi ? "One-Time ගාස්තුව (" : "One-Time Fee (") + yrVal + " @ " + Math.round(ANNUAL_INFLATION * 100) + "%): " +
+        feeInfo.formatted + " ($" + feeInfo.usd.toFixed(2) + ")";
+
+      var rank = getRankInfo(memberState.totalSpendUsd);
+      var discPct = memberState.active ? Math.round(rank.disc * 100) : 0;
+      var pill = document.getElementById("memberStatusPill");
+      var summary = document.getElementById("accountSummaryText");
+
+      var pLoginBtn = document.getElementById("portalLoginBtn");
+      var pLogoutBtn = document.getElementById("portalLogoutBtn");
+
+      if (memberState.active) {
+        var phoneTxt = memberState.phone ? (isSi ? " • ජංගම/WA: " : " • Mobile/WA: ") + memberState.phone : "";
+        pill.textContent = rank.name + " • " + discPct + "%";
+        summary.textContent = isSi
+          ? ("සක්‍රීය Gmail: " + memberState.email + phoneTxt +
+             " (" + memberState.country + ", " + memberState.regYear + " • ගෙවූ ගාස්තුව: " + memberState.paidFeeLocal + ")" +
+             " • වියදම: $" + memberState.totalSpendUsd.toFixed(2) +
+             " • ශ්‍රේණිය: " + rank.name)
+          : ("Active Gmail: " + memberState.email + phoneTxt +
+             " (" + memberState.country + ", " + memberState.regYear + " • Paid One-Time: " + memberState.paidFeeLocal + ")" +
+             " • Spend: $" + memberState.totalSpendUsd.toFixed(2) +
+             " • Rank: " + rank.name);
+        if (pLoginBtn) pLoginBtn.style.display = "none";
+        if (pLogoutBtn) pLogoutBtn.style.display = "inline-flex";
+      } else if (memberState.registeredOneTime && memberState.email) {
+        pill.textContent = isSi ? "Log Out වී ඇත (One-Time)" : "Logged Out (One-Time)";
+        summary.textContent = isSi
+          ? (memberState.email + " සඳහා One-Time ගිණුම සුරැකී ඇත. නැවත ගෙවීමකින් තොරව පිවිසීමට 'Login' ඔබන්න.")
+          : ("One-Time Account saved for " + memberState.email + ". Click 'Login' to sign back in without paying again.");
+        if (pLoginBtn) pLoginBtn.style.display = "inline-flex";
+        if (pLogoutBtn) pLogoutBtn.style.display = "none";
+      } else {
+        pill.textContent = isSi ? "ආගන්තුක • 0%" : "Guest • 0% Loyalty";
+        summary.textContent = isSi
+          ? ("තත්ත්වය: ආගන්තුක (ගිණුම සක්‍රීය නැත) • One-Time ගාස්තුව: " + feeInfo.formatted +
+             " • වියදම් ඉතිහාසය: $" + memberState.totalSpendUsd.toFixed(2) + " • වට්ටම: 0%")
+          : ("Status: Guest (Account not active) • One-Time Fee Now: " + feeInfo.formatted +
+             " • History Spend: $" + memberState.totalSpendUsd.toFixed(2) + " • Discount: 0%");
+        if (pLoginBtn) pLoginBtn.style.display = "inline-flex";
+        if (pLogoutBtn) pLogoutBtn.style.display = "none";
+      }
+
+      renderHistoryInto(document.getElementById("orderHistoryList"));
+      renderHistoryInto(document.getElementById("portalHistoryList"));
+
+      document.getElementById("portalWelcomeTitle").textContent = memberState.active
+        ? memberState.email
+        : (memberState.registeredOneTime
+            ? memberState.email + (isSi ? " (Log Out වී ඇත)" : " (Logged Out)")
+            : (isSi ? "ආගන්තුක පාරිභෝගිකයා" : "Guest Visitor"));
+
+      document.getElementById("portalContactMeta").textContent = memberState.active
+        ? (isSi
+            ? ("ජංගම/WA: " + (memberState.phone || "-") + " • රට: " + memberState.country + " • වර්ෂය: " + memberState.regYear + " • මුළු වියදම: $" + memberState.totalSpendUsd.toFixed(2))
+            : ("Mobile/WA: " + (memberState.phone || "-") + " • Country: " + memberState.country + " • Reg Year: " + memberState.regYear + " • Total Spend: $" + memberState.totalSpendUsd.toFixed(2)))
+        : (isSi
+            ? "ශ්‍රේණි වරප්‍රසාද සහ ඉතිහාසය බැලීමට Login හෝ Register වන්න."
+            : "Login or Register with Gmail to unlock member rank perks & saved history.");
+
+      document.getElementById("portalRankMedal").textContent = memberState.active ? rank.code : "G";
+      document.getElementById("portalRankName").textContent = memberState.active
+        ? rank.name
+        : (isSi ? "ආගන්තුක (ශ්‍රේණියක් නැත)" : "Guest (No Rank)");
+      document.getElementById("portalRankDiscount").textContent = isSi
+        ? (discPct + "% Loyalty වට්ටම")
+        : (discPct + "% Loyalty Discount");
+
+      document.getElementById("portalProgressBar").style.width = (memberState.active ? rank.pct : 0) + "%";
+      if (!memberState.active) {
+        document.getElementById("portalProgressLabel").textContent = isSi
+          ? "ප්‍රගතිය බැලීමට ගිණුමට පිවිසෙන්න (Login)."
+          : "Sign in to view rank progress.";
+        document.getElementById("portalProgressSub").textContent = isSi
+          ? "Bronze $100 (10%) • Silver $300 (18%) • Gold $700 (25%)"
+          : "Bronze at $100 (10%) • Silver at $300 (18%) • Gold at $700 (25%)";
+      } else if (rank.nextGoal === null) {
+        document.getElementById("portalProgressLabel").textContent = isSi
+          ? "ඉහළම ශ්‍රේණියට ළඟා වී ඇත: Gold Exporter (25% වට්ටම)"
+          : "Maximum Rank Reached: Gold Exporter Rank (25% Discount)";
+        document.getElementById("portalProgressSub").textContent = isSi
+          ? ("වත්මන් වියදම: $" + memberState.totalSpendUsd.toFixed(2))
+          : ("Current spend: $" + memberState.totalSpendUsd.toFixed(2));
+      } else {
+        var remaining = Math.max(0, rank.nextGoal - memberState.totalSpendUsd).toFixed(2);
+        document.getElementById("portalProgressLabel").textContent = isSi
+          ? ("ඊළඟ ශ්‍රේණියට ($" + rank.nextGoal + ") ප්‍රගතිය: " + rank.pct + "% (තව $" + remaining + " අවශ්‍යයි)")
+          : ("Progress to Next Rank ($" + rank.nextGoal + "): " + rank.pct + "% ($" + remaining + " remaining)");
+        document.getElementById("portalProgressSub").textContent = isSi
+          ? ("වත්මන් වියදම: $" + memberState.totalSpendUsd.toFixed(2) + " • මට්ටම්: $100 (10%), $300 (18%), $700 (25%)")
+          : ("Current Spend: $" + memberState.totalSpendUsd.toFixed(2) + " • Tiers: $100 (10%), $300 (18%), $700 (25%)");
+      }
+    }
+
+    function updateWholesaleUI() {
+      var fishEl = document.getElementById("wsFishSelect");
+      var qualEl = document.getElementById("wsQualSelect");
+      var typeEl = document.getElementById("wsTypeSelect");
+      var qtyEl = document.getElementById("wsQtyInput");
+      var addBtn = document.getElementById("wsAddToCartBtn");
+      if (!fishEl || !qualEl || !typeEl || !qtyEl) return;
+
+      var id = fishEl.value;
+      var qual = qualEl.value;
+      var mode = typeEl.value;
+      var qty = parseInt(qtyEl.value, 10);
+      if (isNaN(qty) || qty < 10) {
+        qty = 10;
+        qtyEl.value = 10;
+      }
+
+      var info = FISH_DATA[id];
+      var ok = info && info.inStock !== false;
+      if (addBtn) addBtn.disabled = !ok;
+
+      var discPct = Math.round(getWholesaleDiscount(qty) * 100);
+      var unitLkr = calcWholesaleUnitLkr(id, mode, qual, qty);
+      var totalLkr = unitLkr * qty;
+
+      var estEl = document.getElementById("wsEstimateText");
+      if (estEl) {
+        estEl.textContent = (lang === "si"
+          ? "තොග මිල (" + qualityLabel(qual) + " • " + discPct + "% වට්ටම): ඒකකයක් " + fmt(unitLkr) + " × " + qty + " = " + fmt(totalLkr)
+          : "Wholesale Price (" + qualityLabel(qual) + " • " + discPct + "% off): " + fmt(unitLkr) + " × " + qty + " = " + fmt(totalLkr));
+      }
+
+      var waBtn = document.getElementById("wsDirectWaBtn");
+      if (waBtn && info) {
+        var phoneNote = memberState.active && memberState.phone ? " | Customer Phone: " + memberState.phone : "";
+        var msg = "Hello Ceylon Betta Export (Pelmadulla & Ratnapura), WHOLESALE inquiry: " +
+          info.en + " (" + id + ") | Quality: " + qualityLabel(qual) +
+          " | Type: " + (mode === "pair" ? "Couple" : "Single Male") +
+          " | Qty: " + qty + " | Est. Total: $" + (totalLkr / USD_RATE).toFixed(2) + " (LKR " + totalLkr + ")" + phoneNote;
+        waBtn.href = "https://wa.me/94740338082?text=" + encodeURIComponent(msg);
+      }
+    }
+
+    function waUrl(id, mode, qual, qty) {
+      var info = FISH_DATA[id];
+      var isPair = mode === "pair";
+      var count = qty && qty >= 1 ? qty : 1;
+      var unitLkr = getUnitLkr(id, mode, qual);
+      var lineLkr = unitLkr * count;
+      var qLabel = qualityLabel(qual);
+      var priceStr = curr === "USD" ? "$" + (lineLkr / USD_RATE).toFixed(2) : "LKR " + lineLkr;
+      var acctNote = memberState.active
+        ? " | Member: " + memberState.email + (memberState.phone ? " (" + memberState.phone + ")" : "")
+        : " | Guest";
+      var txt = "Hello Ceylon Betta Export (Pelmadulla & Ratnapura), I want to order: " +
+        info.en + " (" + id + ") - " + (isPair ? "Couple" : "Single Male") +
+        " x" + count + " [" + qLabel + " • " + priceStr + "]" + acctNote + ".";
+      return "https://wa.me/94740338082?text=" + encodeURIComponent(txt);
+    }
+
+    function updateCards() {
+      var isSi = lang === "si";
+      var cards = document.querySelectorAll("#catalogGrid .card");
+      var count = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        var id = c.getAttribute("data-id");
+        var grp = c.getAttribute("data-group");
+        var visible = (activeFilter === "all" || activeFilter === grp);
+        c.style.display = visible ? "" : "none";
+        if (visible) count++;
+
+        var info = FISH_DATA[id];
+        var mode = modes[id] || "male";
+        var qual = qualities[id] || "normal";
+        var qty = getCardQty(id);
+        var isPair = mode === "pair";
+        var unitLkr = getUnitLkr(id, mode, qual);
+        var lineLkr = unitLkr * qty;
+        var ok = info.inStock !== false;
+
+        var img = c.querySelector(".fish-img");
+        if (img) img.src = isPair ? info.pairImg : info.maleImg;
+
+        var nameEl = c.querySelector(".fish-name");
+        if (nameEl) nameEl.textContent = isSi ? info.si : info.en;
+
+        var badgeEl = c.querySelector(".stock-badge");
+        if (badgeEl) {
+          badgeEl.textContent = stockText(ok);
+          badgeEl.className = "stock-badge " + (ok ? "stock-ok" : "stock-out");
+        }
+
+        var qBtns = c.querySelectorAll(".qual-btn");
+        for (var q = 0; q < qBtns.length; q++) {
+          var bq = qBtns[q].getAttribute("data-qual");
+          qBtns[q].className = "qual-btn" + (bq === qual ? " active" : "");
+          qBtns[q].textContent = bq === "export"
+            ? (isSi ? "එක්ස්පෝර්ට් කොලිටි" : "Export Quality")
+            : (isSi ? "සාමාන්‍ය" : "Normal Quality");
+        }
+
+        var mBtns = c.querySelectorAll(".mode-btn");
+        for (var b = 0; b < mBtns.length; b++) {
+          var bm = mBtns[b].getAttribute("data-mode");
+          mBtns[b].className = "mode-btn" + (bm === mode ? " active" : "");
+          mBtns[b].textContent = bm === "pair"
+            ? (isSi ? "ජෝඩුව" : "Couple")
+            : (isSi ? "තනි පිරිමි" : "Single Male");
+        }
+
+        var qtyValEl = c.querySelector(".qty-val");
+        if (qtyValEl) qtyValEl.textContent = String(qty);
+
+        var subEl = c.querySelector(".fish-sub");
+        if (subEl) {
+          subEl.textContent = qualityLabel(qual) + " • " + modeLabel(mode) + " × " + qty;
+        }
+
+        var priceEl = c.querySelector(".price-row");
+        if (priceEl) priceEl.textContent = fmt(lineLkr);
+
+        var addBtn = c.querySelector(".add-btn");
+        if (addBtn) {
+          addBtn.textContent = isSi ? "+ එකතු කරන්න" : "+ Add";
+          addBtn.disabled = !ok;
+        }
+
+        var waBtn = c.querySelector(".wa-btn");
+        if (waBtn) waBtn.href = waUrl(id, mode, qual, qty);
+      }
+
+      var dirs = document.querySelectorAll("#directoryStrip .dir-card");
+      for (var d = 0; d < dirs.length; d++) {
+        var item = dirs[d];
+        var dId = item.getAttribute("data-id");
+        var dGrp = item.getAttribute("data-group");
+        item.style.display = (activeFilter === "all" || activeFilter === dGrp) ? "" : "none";
+        var dName = item.querySelector(".dir-name");
+        if (dName && FISH_DATA[dId]) dName.textContent = isSi ? FISH_DATA[dId].si : FISH_DATA[dId].en;
+      }
+
+      var catTitle = document.getElementById("catTitle");
+      if (catTitle) {
+        catTitle.textContent = (isSi
+          ? "අයිතම නාමාවලිය (මුලින්ම සාමාන්‍ය • තනි පිරිමි)"
+          : "Item Catalog (Default: Normal Quality • Single Male)") + " (" + count + ")";
+      }
+    }
+
+    function addToCart(id, customMode, customQual, customQty) {
+      var info = FISH_DATA[id];
+      if (!info || info.inStock === false) return;
+      var mode = customMode || modes[id] || "male";
+      var qual = customQual || qualities[id] || "normal";
+      var qty = customQty && customQty >= 1 ? customQty : getCardQty(id);
+      var isWholesale = qty >= 10;
+      var unitLkr = isWholesale ? calcWholesaleUnitLkr(id, mode, qual, qty) : getUnitLkr(id, mode, qual);
+      var key = id + "-" + mode + "-" + qual + (isWholesale ? "-ws" : "");
+
+      var existing = null;
+      for (var i = 0; i < cart.length; i++) {
+        if (cart[i].key === key) existing = cart[i];
+      }
+      if (existing) {
+        existing.qty += qty;
+        if (existing.qty >= 10) {
+          existing.lkr = calcWholesaleUnitLkr(id, mode, qual, existing.qty);
+        }
+      } else {
+        cart.push({
+          key: key,
+          id: id,
+          en: info.en,
+          si: info.si,
+          mode: mode,
+          qual: qual,
+          lkr: unitLkr,
+          qty: qty
+        });
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      var isSi = lang === "si";
+      var qty = 0;
+      var total = 0;
+      for (var i = 0; i < cart.length; i++) {
+        qty += cart[i].qty;
+        total += cart[i].lkr * cart[i].qty;
+      }
+      document.getElementById("cartCount").textContent = qty;
+      document.getElementById("cartTotal").textContent = fmt(total);
+
+      var discPct = Math.round(getLoyaltyDiscountRate() * 100);
+      var noteEl = document.getElementById("cartDiscountNote");
+      if (noteEl) {
+        noteEl.textContent = memberState.active
+          ? (isSi
+              ? ("සාමාජික වට්ටම සක්‍රීයයි: " + discPct + "% (ඉතිහාසය: $" + memberState.totalSpendUsd.toFixed(2) + ")")
+              : ("Member Loyalty Active: " + discPct + "% applied from history ($" + memberState.totalSpendUsd.toFixed(2) + ")"))
+          : (isSi ? "ආගන්තුක මිලදී ගැනීම (ගිණුමක් අවශ්‍ය නැත)" : "Guest Checkout (No account required)");
+      }
+
+      var box = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        box.innerHTML = '<p style="color:var(--muted); font-size:0.86rem;">' +
+          (isSi ? "ඇණවුම් ලැයිස්තුව හිස්ය." : "Your order bag is empty.") +
+          "</p>";
+      } else {
+        var html = "";
+        for (var j = 0; j < cart.length; j++) {
+          var item = cart[j];
+          var tag = (item.qty >= 10 ? (isSi ? "තොග • " : "Wholesale • ") : "") +
+            qualityLabel(item.qual) + " • " +
+            modeLabel(item.mode);
+          html += '<div class="cart-item">' +
+            "<div><strong>" + (isSi ? item.si : item.en) + "</strong><br/>" +
+            '<span style="color:var(--muted); font-size:0.76rem;">' + tag + " × " + item.qty + "</span><br/>" +
+            '<span style="font-weight:700; color:var(--cool-green-dark);">' + fmt(item.lkr * item.qty) + "</span></div>" +
+            '<button class="btn btn-sm cart-rm-btn" data-index="' + j + '" type="button">✕</button>' +
+            "</div>";
+        }
+        box.innerHTML = html;
+
+        var rmBtns = box.querySelectorAll(".cart-rm-btn");
+        for (var r = 0; r < rmBtns.length; r++) {
+          rmBtns[r].addEventListener("click", function() {
+            var idx = parseInt(this.getAttribute("data-index"), 10);
+            cart.splice(idx, 1);
+            renderCart();
+          });
+        }
+      }
+
+      var lines = [];
+      for (var k = 0; k < cart.length; k++) {
+        var c = cart[k];
+        var label = (c.qty >= 10 ? "Wholesale, " : "") +
+          (c.qual === "export" ? "Export Quality" : "Normal Quality") + ", " +
+          (c.mode === "pair" ? "Couple" : "Single Male");
+        var linePrice = curr === "USD" ? "$" + ((c.lkr * c.qty) / USD_RATE).toFixed(2) : "LKR " + (c.lkr * c.qty);
+        lines.push("- " + c.en + " (" + c.id + ", " + label + ") x" + c.qty + " = " + linePrice);
+      }
+      var totalStr = curr === "USD" ? "$" + (total / USD_RATE).toFixed(2) : "LKR " + total;
+      var acctLine = memberState.active
+        ? "\nMember Gmail: " + memberState.email + (memberState.phone ? "\nCustomer Phone/WA: " + memberState.phone : "") + " (" + discPct + "% Loyalty)"
+        : "\nMode: Guest";
+      var msg = "Hello Ceylon Betta Export (Pelmadulla & Ratnapura), Order details:\n" + (lines.length ? lines.join("\n") : "Inquiry about available Bettas") + "\nTotal: " + totalStr + acctLine;
+      document.getElementById("cartWaCheckout").href = "https://wa.me/94740338082?text=" + encodeURIComponent(msg);
+    }
+
+    function syncQv() {
+      if (!activeQvId || !FISH_DATA[activeQvId]) return;
+      var isSi = lang === "si";
+      var info = FISH_DATA[activeQvId];
+      var mode = modes[activeQvId] || "male";
+      var qual = qualities[activeQvId] || "normal";
+      var qty = getCardQty(activeQvId);
+      var isPair = mode === "pair";
+      var isExport = qual === "export";
+      var ok = info.inStock !== false;
+      var price = getUnitLkr(activeQvId, mode, qual) * qty;
+
+      document.getElementById("qvNormalBtn").textContent = isSi ? "සාමාන්‍ය" : "Normal Quality";
+      document.getElementById("qvExportBtn").textContent = isSi ? "එක්ස්පෝර්ට් කොලිටි" : "Export Quality";
+      document.getElementById("qvMaleBtn").textContent = isSi ? "තනි පිරිමි" : "Single Male";
+      document.getElementById("qvPairBtn").textContent = isSi ? "ජෝඩුව" : "Couple";
+
+      document.getElementById("qvNormalBtn").className = "qual-btn" + (!isExport ? " active" : "");
+      document.getElementById("qvExportBtn").className = "qual-btn" + (isExport ? " active" : "");
+      document.getElementById("qvMaleBtn").className = "mode-btn" + (!isPair ? " active" : "");
+      document.getElementById("qvPairBtn").className = "mode-btn" + (isPair ? " active" : "");
+
+      document.getElementById("qvQtyVal").textContent = String(qty);
+      document.getElementById("qvImg").src = isPair ? info.pairImg : info.maleImg;
+      document.getElementById("qvTitle").textContent = (isSi ? info.si : info.en) +
+        " (" + qualityLabel(qual) + " • " + modeLabel(mode) + " × " + qty + ")";
+
+      var qvBadge = document.getElementById("qvStockBadge");
+      qvBadge.textContent = stockText(ok);
+      qvBadge.className = "stock-badge " + (ok ? "stock-ok" : "stock-out");
+
+      document.getElementById("qvDesc").textContent = isSi ? info.descSi : info.descEn;
+      var qvAdd = document.getElementById("qvAddBtn");
+      qvAdd.textContent = (isSi ? "එකතු කරන්න" : "Add") + " • " + fmt(price);
+      qvAdd.disabled = !ok;
+      document.getElementById("qvWaBtn").href = waUrl(activeQvId, mode, qual, qty);
+    }
+
+    function openQv(id) {
+      activeQvId = id;
+      syncQv();
+      document.getElementById("qvModal").classList.add("open");
+    }
+
+    function closeQv() {
+      document.getElementById("qvModal").classList.remove("open");
+      activeQvId = null;
+    }
+
+    function applySimulatedOrder() {
+      var phoneInputVal = (document.getElementById("accPhoneInput").value || "").trim();
+      if (!memberState.active) {
+        memberState.registeredOneTime = true;
+        memberState.active = true;
+        memberState.email = (document.getElementById("accGmailInput").value || "").trim() || memberState.email || "trial.member@gmail.com";
+        memberState.phone = phoneInputVal || memberState.phone || "";
+        var feeInfo = computeOneTimeFee(memberState.country, memberState.regYear);
+        memberState.paidFeeLocal = memberState.paidFeeLocal || feeInfo.formatted;
+      } else if (phoneInputVal) {
+        memberState.phone = phoneInputVal;
+      }
+      var sampleUsd = 120.00;
+      memberState.totalSpendUsd = Number((memberState.totalSpendUsd + sampleUsd).toFixed(2));
+      memberState.orders.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        email: memberState.email,
+        phone: memberState.phone,
+        summary: lang === "si" ? "ආදර්ශ Betta ඇණවුම (Trial History)" : "Sample Betta Order (Trial History)",
+        usdTotal: sampleUsd
+      });
+      saveMemberState();
+      updateAccountUI();
+      updateCards();
+      updateWholesaleUI();
+      renderCart();
+    }
+
+    function refreshAllLanguageViews() {
+      applyStaticLanguageTexts();
+      updateAccountUI();
+      updateCards();
+      updateWholesaleUI();
+      renderCart();
+      if (activeQvId) syncQv();
+    }
+
+    function bindEvents() {
+      var filterBtns = document.querySelectorAll("#filterBar button[data-group]");
+      for (var i = 0; i < filterBtns.length; i++) {
+        filterBtns[i].addEventListener("click", function() {
+          activeFilter = this.getAttribute("data-group");
+          for (var j = 0; j < filterBtns.length; j++) {
+            filterBtns[j].className = "btn btn-sm" + (filterBtns[j].getAttribute("data-group") === activeFilter ? " btn-active" : "");
+          }
+          updateCards();
+        });
+      }
+
+      var qualBtns = document.querySelectorAll("#catalogGrid .qual-btn");
+      for (var q = 0; q < qualBtns.length; q++) {
+        qualBtns[q].addEventListener("click", function(e) {
+          e.stopPropagation();
+          var card = this.closest(".card");
+          if (!card) return;
+          setQualityForItem(card.getAttribute("data-id"), this.getAttribute("data-qual"));
+          updateCards();
+          updateWholesaleUI();
+          renderCart();
+        });
+      }
+
+      var modeBtns = document.querySelectorAll("#catalogGrid .mode-btn");
+      for (var m = 0; m < modeBtns.length; m++) {
+        modeBtns[m].addEventListener("click", function(e) {
+          e.stopPropagation();
+          var card = this.closest(".card");
+          if (!card) return;
+          modes[card.getAttribute("data-id")] = this.getAttribute("data-mode");
+          updateCards();
+        });
+      }
+
+      var decBtns = document.querySelectorAll("#catalogGrid .qty-dec");
+      for (var db = 0; db < decBtns.length; db++) {
+        decBtns[db].addEventListener("click", function(e) {
+          e.stopPropagation();
+          var card = this.closest(".card");
+          if (!card) return;
+          var id = card.getAttribute("data-id");
+          setCardQty(id, getCardQty(id) - 1);
+          updateCards();
+        });
+      }
+
+      var incBtns = document.querySelectorAll("#catalogGrid .qty-inc");
+      for (var ibc = 0; ibc < incBtns.length; ibc++) {
+        incBtns[ibc].addEventListener("click", function(e) {
+          e.stopPropagation();
+          var card = this.closest(".card");
+          if (!card) return;
+          var id = card.getAttribute("data-id");
+          setCardQty(id, getCardQty(id) + 1);
+          updateCards();
+        });
+      }
+
+      var addBtns = document.querySelectorAll("#catalogGrid .add-btn");
+      for (var a = 0; a < addBtns.length; a++) {
+        addBtns[a].addEventListener("click", function(e) {
+          e.stopPropagation();
+          var card = this.closest(".card");
+          if (!card) return;
+          addToCart(card.getAttribute("data-id"));
+        });
+      }
+
+      var imgBoxes = document.querySelectorAll("#catalogGrid .img-box");
+      for (var ib = 0; ib < imgBoxes.length; ib++) {
+        imgBoxes[ib].addEventListener("click", function() {
+          var card = this.closest(".card");
+          if (card) openQv(card.getAttribute("data-id"));
+        });
+      }
+
+      var dirCards = document.querySelectorAll("#directoryStrip .dir-card");
+      for (var dc = 0; dc < dirCards.length; dc++) {
+        dirCards[dc].addEventListener("click", function() {
+          openQv(this.getAttribute("data-id"));
+        });
+      }
+
+      document.getElementById("accCountrySelect").addEventListener("change", function() {
+        var fx = COUNTRY_FX[this.value] || COUNTRY_FX.LK;
+        curr = fx.curr === "USD" ? "USD" : "LKR";
+        updateAccountUI();
+        updateCards();
+        updateWholesaleUI();
+        renderCart();
+      });
+
+      document.getElementById("accYearInput").addEventListener("input", updateAccountUI);
+
+      document.getElementById("registerActivateBtn").addEventListener("click", function() {
+        var emailVal = (document.getElementById("accGmailInput").value || "").trim();
+        if (!emailVal || emailVal.indexOf("@") === -1) {
+          emailVal = "trial.member@gmail.com";
+          document.getElementById("accGmailInput").value = emailVal;
+        }
+        var phoneVal = (document.getElementById("accPhoneInput").value || "").trim();
+        var cCode = document.getElementById("accCountrySelect").value;
+        var yrVal = parseInt(document.getElementById("accYearInput").value, 10) || BASE_YEAR;
+        var feeInfo = computeOneTimeFee(cCode, yrVal);
+
+        memberState.registeredOneTime = true;
+        memberState.active = true;
+        memberState.email = emailVal;
+        memberState.phone = phoneVal || memberState.phone;
+        memberState.country = cCode;
+        memberState.regYear = yrVal;
+        memberState.paidFeeLocal = feeInfo.formatted;
+        saveMemberState();
+        updateAccountUI();
+        updateCards();
+        updateWholesaleUI();
+        renderCart();
+      });
+
+      document.getElementById("loginExistingBtn").addEventListener("click", loginMemberAccount);
+      document.getElementById("portalLoginBtn").addEventListener("click", loginMemberAccount);
+
+      document.getElementById("simulateOrderBtn").addEventListener("click", applySimulatedOrder);
+      document.getElementById("portalSimOrderBtn").addEventListener("click", applySimulatedOrder);
+
+      document.getElementById("recordOrderBtn").addEventListener("click", function() {
+        if (cart.length === 0) return;
+        var totalLkr = 0;
+        var names = [];
+        for (var i = 0; i < cart.length; i++) {
+          totalLkr += cart[i].lkr * cart[i].qty;
+          names.push(cart[i].en + " x" + cart[i].qty);
+        }
+        var usdVal = Number((totalLkr / USD_RATE).toFixed(2));
+        var phoneInputVal = (document.getElementById("accPhoneInput").value || "").trim();
+        if (!memberState.active) {
+          memberState.registeredOneTime = true;
+          memberState.active = true;
+          memberState.email = (document.getElementById("accGmailInput").value || "").trim() || memberState.email || "guest.history@gmail.com";
+          memberState.phone = phoneInputVal || memberState.phone || "";
+          var feeInfo = computeOneTimeFee(memberState.country, memberState.regYear);
+          memberState.paidFeeLocal = memberState.paidFeeLocal || feeInfo.formatted;
+        } else if (phoneInputVal) {
+          memberState.phone = phoneInputVal;
+        }
+        memberState.totalSpendUsd = Number((memberState.totalSpendUsd + usdVal).toFixed(2));
+        memberState.orders.unshift({
+          date: new Date().toISOString().slice(0, 10),
+          email: memberState.email,
+          phone: memberState.phone,
+          summary: names.join(", "),
+          usdTotal: usdVal
+        });
+        cart.length = 0;
+        saveMemberState();
+        renderCart();
+        updateAccountUI();
+        updateCards();
+        updateWholesaleUI();
+      });
+
+      document.getElementById("logoutAccountBtn").addEventListener("click", logoutMemberAccount);
+      document.getElementById("portalLogoutBtn").addEventListener("click", logoutMemberAccount);
+
+      document.getElementById("openPortalBtn").addEventListener("click", function() {
+        setPortalMode(!portalOpen);
+      });
+      document.getElementById("memberStatusPill").addEventListener("click", function() {
+        setPortalMode(true);
+      });
+      document.getElementById("openPortalFromAccBtn").addEventListener("click", function() {
+        setPortalMode(true);
+      });
+      document.getElementById("goPortalBadge").addEventListener("click", function() {
+        setPortalMode(true);
+      });
+      document.getElementById("backToShopBtn").addEventListener("click", function() {
+        setPortalMode(false);
+      });
+
+      document.getElementById("openAccountBtn").addEventListener("click", function() {
+        if (portalOpen) setPortalMode(false);
+        var el = document.getElementById("accountSection");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("goAccountBadge").addEventListener("click", function() {
+        if (portalOpen) setPortalMode(false);
+        var el = document.getElementById("accountSection");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("wsFishSelect").addEventListener("change", updateWholesaleUI);
+      document.getElementById("wsQualSelect").addEventListener("change", function() {
+        curr = this.value === "export" ? "USD" : "LKR";
+        updateCards();
+        updateWholesaleUI();
+        renderCart();
+      });
+      document.getElementById("wsTypeSelect").addEventListener("change", updateWholesaleUI);
+      document.getElementById("wsQtyInput").addEventListener("input", updateWholesaleUI);
+      document.getElementById("wsAddToCartBtn").addEventListener("click", function() {
+        var id = document.getElementById("wsFishSelect").value;
+        var qual = document.getElementById("wsQualSelect").value;
+        var mode = document.getElementById("wsTypeSelect").value;
+        var qty = parseInt(document.getElementById("wsQtyInput").value, 10);
+        if (isNaN(qty) || qty < 10) qty = 10;
+        addToCart(id, mode, qual, qty);
+        document.getElementById("cartDrawer").classList.add("open");
+      });
+
+      document.getElementById("qvNormalBtn").addEventListener("click", function() {
+        if (!activeQvId) return;
+        setQualityForItem(activeQvId, "normal");
+        syncQv();
+        updateCards();
+        updateWholesaleUI();
+        renderCart();
+      });
+
+      document.getElementById("qvExportBtn").addEventListener("click", function() {
+        if (!activeQvId) return;
+        setQualityForItem(activeQvId, "export");
+        syncQv();
+        updateCards();
+        updateWholesaleUI();
+        renderCart();
+      });
+
+      document.getElementById("qvMaleBtn").addEventListener("click", function() {
+        if (!activeQvId) return;
+        modes[activeQvId] = "male";
+        syncQv();
+        updateCards();
+      });
+
+      document.getElementById("qvPairBtn").addEventListener("click", function() {
+        if (!activeQvId) return;
+        modes[activeQvId] = "pair";
+        syncQv();
+        updateCards();
+      });
+
+      document.getElementById("qvQtyDec").addEventListener("click", function() {
+        if (!activeQvId) return;
+        setCardQty(activeQvId, getCardQty(activeQvId) - 1);
+        syncQv();
+        updateCards();
+      });
+
+      document.getElementById("qvQtyInc").addEventListener("click", function() {
+        if (!activeQvId) return;
+        setCardQty(activeQvId, getCardQty(activeQvId) + 1);
+        syncQv();
+        updateCards();
+      });
+
+      document.getElementById("qvAddBtn").addEventListener("click", function() {
+        if (!activeQvId) return;
+        addToCart(activeQvId);
+        closeQv();
+      });
+
+      document.getElementById("qvCloseBtn").addEventListener("click", closeQv);
+      document.getElementById("qvModal").addEventListener("click", function(e) {
+        if (e.target === this) closeQv();
+      });
+
+      document.getElementById("openCartBtn").addEventListener("click", function() {
+        document.getElementById("cartDrawer").classList.add("open");
+      });
+      document.getElementById("closeCartBtn").addEventListener("click", function() {
+        document.getElementById("cartDrawer").classList.remove("open");
+      });
+      document.getElementById("cartDrawer").addEventListener("click", function(e) {
+        if (e.target === this) this.classList.remove("open");
+      });
+      document.getElementById("clearCartBtn").addEventListener("click", function() {
+        cart.length = 0;
+        renderCart();
+      });
+
+      document.getElementById("goWholesaleBadge").addEventListener("click", function() {
+        if (portalOpen) setPortalMode(false);
+        var el = document.getElementById("wholesaleSection");
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("langBtn").addEventListener("click", function() {
+        lang = lang === "en" ? "si" : "en";
+        refreshAllLanguageViews();
+      });
+
+      document.getElementById("currBtn").addEventListener("click", function() {
+        curr = curr === "LKR" ? "USD" : "LKR";
+        updateCards();
+        updateWholesaleUI();
+        renderCart();
+        if (activeQvId) syncQv();
+      });
+    }
+
+    loadMemberState();
+    if (memberState.country) {
+      document.getElementById("accCountrySelect").value = memberState.country;
+    }
+    if (memberState.regYear) {
+      document.getElementById("accYearInput").value = memberState.regYear;
+    }
+    if (memberState.email) {
+      document.getElementById("accGmailInput").value = memberState.email;
+    }
+    if (memberState.phone) {
+      document.getElementById("accPhoneInput").value = memberState.phone;
+    }
+
+    bindEvents();
+    refreshAllLanguageViews();
+  </script>
+</body>
+</html>
